@@ -1,0 +1,1203 @@
+/* ============================================================
+ * 大富翁模式样式
+ * ============================================================ */
+
+/* 模式选择界面 */
+.mode-selection {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+}
+
+.mode-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.mode-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    text-align: center;
+}
+
+.mode-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(108, 92, 231, 0.5);
+    box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3);
+}
+
+.mode-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.mode-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+}
+
+.mode-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.mode-features {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.mode-tag {
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.mode-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* 大富翁游戏界面 */
+/* 旧布局样式已废弃，使用新布局系统 */
+
+/* 顶部信息栏 */
+.monopoly-header {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.monopoly-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.monopoly-stat {
+    text-align: center;
+}
+
+.monopoly-stat .stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.monopoly-stat .stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    font-family: var(--font-mono);
+}
+
+/* 控制面板 */
+.monopoly-controls {
+    display: grid;
+    grid-template-columns: 200px auto 1fr;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* 存档控制按钮 */
+.save-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.save-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.save-btn:hover {
+    background: rgba(108, 92, 231, 0.3);
+    border-color: rgba(108, 92, 231, 0.5);
+    transform: translateY(-2px);
+}
+
+.save-btn.secondary {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+.save-btn.secondary:hover {
+    background: rgba(255, 107, 107, 0.4);
+    border-color: rgba(255, 107, 107, 0.5);
+}
+
+/* 掷骰子按钮 */
+.dice-btn {
+    background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+    border: none;
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dice-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.dice-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.dice-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(108, 92, 231, 0.6);
+}
+
+.dice-btn:active {
+    transform: translateY(0) scale(0.95);
+}
+
+.dice-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.dice-btn:disabled .dice-icon {
+    animation: none;
+}
+
+.dice-icon {
+    font-size: 3rem;
+    animation: diceFloat 2s ease-in-out infinite;
+    transition: transform 0.3s ease;
+}
+
+.dice-btn:hover .dice-icon {
+    transform: scale(1.1);
+}
+
+.dice-btn.rolling .dice-icon {
+    animation: diceRoll 0.1s linear infinite;
+}
+
+@keyframes diceRoll {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(90deg) scale(1.1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1);
+    }
+
+    75% {
+        transform: rotate(270deg) scale(1.1);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+@keyframes diceFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+.dice-text {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: var(--font-main);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 游戏日志 */
+.game-log {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.log-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.log-content {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+.log-entry {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.log-entry:last-child {
+    border-bottom: none;
+}
+
+.log-time {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.75rem;
+    margin-right: 8px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .mode-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .monopoly-screen {
+        padding: 12px;
+    }
+
+    .monopoly-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .monopoly-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .save-controls {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .save-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .dice-btn {
+        padding: 16px;
+    }
+
+    .game-log {
+        max-height: 150px;
+    }
+
+    .monopoly-attrs-container {
+        gap: 10px;
+        font-size: 0.8rem;
+    }
+
+    .achievement-popup {
+        min-width: auto;
+        max-width: 260px;
+        right: 10px;
+    }
+
+    .achievement-icon {
+        font-size: 2rem;
+    }
+
+    .achievement-name {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .monopoly-screen {
+        padding: 8px;
+    }
+
+    .monopoly-header {
+        padding: 10px;
+    }
+
+    .monopoly-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .monopoly-stat .stat-label {
+        font-size: 0.7rem;
+    }
+
+    .monopoly-stat .stat-value {
+        font-size: 1rem;
+    }
+
+    .monopoly-attrs-container {
+        gap: 6px;
+        font-size: 0.7rem;
+        margin-top: 10px;
+    }
+
+    .save-controls {
+        gap: 6px;
+    }
+
+    .save-btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+
+    .dice-btn {
+        padding: 12px;
+    }
+
+    .dice-icon {
+        font-size: 2.5rem;
+    }
+
+    .dice-text {
+        font-size: 0.95rem;
+    }
+
+    .game-log {
+        max-height: 120px;
+        padding: 10px;
+    }
+
+    .log-title {
+        font-size: 0.8rem;
+    }
+
+    .log-content {
+        font-size: 0.75rem;
+    }
+
+    .log-time {
+        font-size: 0.65rem;
+    }
+
+    .mono-asset-badge {
+        padding: 3px 8px;
+        font-size: 0.7rem;
+    }
+
+    .achievement-popup {
+        top: 60px;
+        right: 5px;
+        left: 5px;
+        max-width: none;
+        padding: 12px;
+    }
+
+    .achievement-content {
+        gap: 12px;
+    }
+
+    .achievement-icon {
+        font-size: 1.8rem;
+    }
+
+    .achievement-title {
+        font-size: 0.65rem;
+    }
+
+    .achievement-name {
+        font-size: 0.9rem;
+    }
+
+    .achievement-desc {
+        font-size: 0.75rem;
+    }
+}
+
+/* 属性展示 */
+.monopoly-attrs-container {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    flex-wrap: wrap;
+}
+
+.mono-attr span {
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* 资产列表 */
+.monopoly-assets-list {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    /* 增加底部边距 */
+    flex-wrap: wrap;
+    min-height: 0px;
+}
+
+.mono-asset-badge {
+    background: rgba(108, 92, 231, 0.2);
+    border: 1px solid rgba(108, 92, 231, 0.4);
+    color: #A29BFE;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 棋盘特效 */
+.money-fly-effect {
+    position: absolute;
+    font-weight: bold;
+    pointer-events: none;
+    animation: floatUpAndFade 1.5s ease-out forwards;
+    z-index: 100;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.money-fly-effect.positive {
+    color: var(--positive);
+}
+
+.money-fly-effect.negative {
+    color: var(--negative);
+}
+
+@keyframes floatUpAndFade {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* 资产购买弹窗样式 */
+.asset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.asset-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 12px;
+    transition: all 0.3s ease;
+}
+
+.asset-item:hover:not(.disabled) {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(108, 92, 231, 0.5);
+}
+
+.asset-item.disabled {
+    opacity: 0.5;
+}
+
+.asset-item.owned {
+    border-color: rgba(0, 184, 148, 0.5);
+    background: rgba(0, 184, 148, 0.1);
+}
+
+.asset-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.asset-icon {
+    font-size: 1.3rem;
+}
+
+.asset-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: white;
+}
+
+.owned-badge {
+    background: linear-gradient(135deg, #00B894, #55EFC4);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.asset-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 10px;
+}
+
+.asset-price {
+    color: #FDCB6E;
+}
+
+.asset-income {
+    color: #55EFC4;
+}
+
+.asset-risk {
+    color: #FF7675;
+}
+
+.asset-buy-btn {
+    width: 100%;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.asset-buy-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.4);
+}
+
+.asset-buy-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* 通知动画 */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+}
+
+/* 成就弹窗样式 */
+.achievement-popup {
+    min-width: 280px;
+}
+
+.achievement-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.achievement-icon {
+    font-size: 2.5rem;
+    animation: achievementBounce 0.6s ease;
+}
+
+@keyframes achievementBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-title {
+    font-size: 0.75rem;
+    color: #FDCB6E;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.achievement-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.achievement-desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+@keyframes achievementSlide {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes achievementFade {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}
+
+/* ============================================================
+ * 新布局系统 - 固定顶部/底部栏 + 居中棋盘
+ * ============================================================ */
+
+/* 大富翁屏幕布局 - 暂时禁用，需要重新实现 */
+/* .monopoly-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    overflow: hidden;
+}
+
+.monopoly-screen.active {
+    display: flex;
+} */
+
+/* 顶部状态栏 */
+.monopoly-top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.player-status {
+    display: flex;
+    gap: 20px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    font-size: 13px;
+}
+
+.status-icon {
+    font-size: 16px;
+}
+
+.status-label {
+    opacity: 0.8;
+}
+
+.status-value {
+    font-weight: bold;
+    font-size: 15px;
+    font-family: var(--font-mono);
+}
+
+.stock-ticker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+}
+
+.ticker-label {
+    font-size: 16px;
+}
+
+.ticker-items {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+}
+
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ticker-item.up {
+    color: #4ade80;
+}
+
+.ticker-item.down {
+    color: #f87171;
+}
+
+.ticker-item.neutral {
+    color: #94a3b8;
+}
+
+/* 棋盘容器 */
+.monopoly-board-container {
+    position: fixed;
+    top: 60px;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.monopoly-board-container .game-board {
+    max-width: 95%;
+    max-height: 95%;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* 底部控制栏 */
+.monopoly-bottom-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.control-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 60px;
+}
+
+.control-btn.primary {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    border-color: #f59e0b;
+    transform: scale(1.1);
+    padding: 12px 24px;
+}
+
+.control-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+.control-btn.primary:hover {
+    transform: scale(1.15) translateY(-3px);
+}
+
+.btn-icon {
+    font-size: 22px;
+}
+
+.btn-text {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* 游戏日志面板 */
+.game-log-panel {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 300px;
+    max-height: 300px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.game-log-panel.active {
+    display: flex;
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.log-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.log-close {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+.log-close:hover {
+    color: white;
+}
+
+.game-log-panel .log-content {
+    padding: 12px 16px;
+    overflow-y: auto;
+    max-height: 240px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================================
+ * 通用弹窗系统
+ * ============================================================ */
+
+.game-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-modal.active {
+    display: flex;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: modalSlideIn 0.3s ease;
+    color: white;
+    text-align: center;
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-icon {
+    font-size: 60px;
+    margin-bottom: 16px;
+    animation: iconBounce 0.6s ease;
+}
+
+@keyframes iconBounce {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #fbbf24;
+}
+
+.modal-body {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: #e2e8f0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.modal-btn {
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modal-btn.primary {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    color: white;
+}
+
+.modal-btn.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.auto-close-hint {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 8px;
+}
+
+/* ============================================================
+ * 骰子结果弹窗
+ * ============================================================ */
+
+.dice-result-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.dice-result-modal.active {
+    display: flex;
+}
+
+.dice-result-modal .modal-content {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    padding: 50px 40px;
+}
+
+.dice-number {
+    font-size: 100px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+    margin: 10px 0;
+}
+
+.dice-text {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 10px;
+}
+
+/* 骰子滚动动画 */
+@keyframes diceRoll {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(90deg) scale(1.2);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1);
+    }
+
+    75% {
+        transform: rotate(270deg) scale(1.2);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+.dice-rolling {
+    animation: diceRoll 0.8s ease-in-out;
+}
