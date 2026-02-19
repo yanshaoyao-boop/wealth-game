@@ -13,7 +13,7 @@ class MonopolyGame {
         this.elements = {
             screen: document.getElementById('monopoly-screen'),
             board: document.getElementById('monopoly-board'),
-            diceBtn: document.getElementById('dice-btn'),
+            diceBtn: document.getElementById('floating-dice-btn'),
             // 新布局顶部状态栏
             topStats: {
                 cash: document.getElementById('top-cash'),
@@ -132,11 +132,18 @@ class MonopolyGame {
     }
 
     bindEvents() {
-        const newBtn = this.elements.diceBtn.cloneNode(true);
-        this.elements.diceBtn.parentNode.replaceChild(newBtn, this.elements.diceBtn);
-        this.elements.diceBtn = newBtn;
+        // 掷骰子按钮 - 防止重复绑定
+        if (this.elements.diceBtn) {
+            const newBtn = this.elements.diceBtn.cloneNode(true);
+            this.elements.diceBtn.parentNode.replaceChild(newBtn, this.elements.diceBtn);
+            this.elements.diceBtn = newBtn;
 
-        this.elements.diceBtn.addEventListener('click', () => this.rollDice());
+            this.elements.diceBtn.addEventListener('click', () => {
+                if (!this.playerManager.getCurrentPlayer().state.isRolling) {
+                    this.rollDice();
+                }
+            });
+        }
 
         const saveBtn = document.getElementById('save-btn');
         const soundBtn = document.getElementById('sound-btn');
@@ -418,10 +425,16 @@ class MonopolyGame {
 
     rollDice() {
         const currentPlayer = this.playerManager.getCurrentPlayer();
-        if (currentPlayer.state.isRolling || currentPlayer.isGameOver) return;
+        if (currentPlayer.state.isRolling) return;
 
         currentPlayer.state.isRolling = true;
-        this.elements.diceBtn.disabled = true;
+
+        // 隐藏浮动按钮
+        if (this.elements.diceBtn) {
+            this.elements.diceBtn.classList.add('hidden');
+        }
+
+        // this.elements.diceBtn.disabled = true; // This is handled by the 'hidden' class now
         this.elements.diceBtn.classList.add('rolling');
 
         // 添加骰子滚动动画类
@@ -433,6 +446,10 @@ class MonopolyGame {
         window.safePlaySound('playDice');
 
         let rollCount = 0;
+        const dice1 = Math.floor(Math.random() * 6) + 1;
+        const dice2 = Math.floor(Math.random() * 6) + 1;
+        const totalSteps = dice1 + dice2;
+
         const rollInterval = setInterval(() => {
             rollCount++;
             if (rollCount >= 8) {
@@ -745,6 +762,7 @@ class MonopolyGame {
         }
 
         this.addLog(`📈 ${currentPlayer.name}买入${stock.name} 1股，花费¥${stock.currentPrice.toLocaleString()}`);
+        this.updateUI(); // 立即更新顶部状态栏
 
         this.modalManager.showAuto('✅', '购买成功', `成功买入${stock.name} 1股`, 1500, () => {
             this.handleStockMarket();
@@ -816,6 +834,7 @@ class MonopolyGame {
 
         const profitText = profit >= 0 ? `盈利¥${profit.toLocaleString()}` : `亏损¥${Math.abs(profit).toLocaleString()}`;
         this.addLog(`📈 ${currentPlayer.name}卖出${stock.name} ${holding.shares}股，${profitText}`);
+        this.updateUI(); // 立即更新顶部状态栏
 
         this.modalManager.showAuto('✅', '卖出成功', `成功卖出${stock.name} ${holding.shares}股，获得¥${totalValue.toLocaleString()}`, 1500, () => {
             this.handleStockMarket();
@@ -1124,8 +1143,17 @@ class MonopolyGame {
 
         // 每3回合触发一次随机事件
         if (this.eventRoundCounter % 3 === 0) {
-            this.triggerRandomEvent();
+            this.triggerRandomEvent(() => {
+                this.proceedToNextTurn();
+            });
+            return; // 暂停，等待事件结束
         }
+
+        this.proceedToNextTurn();
+    }
+
+    proceedToNextTurn() {
+        const currentPlayer = this.playerManager.getCurrentPlayer();
 
         // 更新股票价格
         this.updateStockPrices();
@@ -1152,7 +1180,11 @@ class MonopolyGame {
         }
 
         if (!nextPlayer.isGameOver) {
-            this.elements.diceBtn.disabled = false;
+            // 显示浮动按钮
+            if (this.elements.diceBtn) {
+                this.elements.diceBtn.classList.remove('hidden');
+                this.elements.diceBtn.disabled = false;
+            }
         }
     }
 
@@ -1188,17 +1220,22 @@ class MonopolyGame {
         }).join('');
     }
 
-    triggerRandomEvent() {
+    triggerRandomEvent(callback) {
         const pools = ['opportunity', 'risk', 'life'];
         const poolType = pools[Math.floor(Math.random() * pools.length)];
         const eventPool = window.EVENT_POOLS[poolType];
 
-        if (!eventPool || eventPool.length === 0) return;
+        if (!eventPool || eventPool.length === 0) {
+            if (callback) callback();
+            return;
+        }
 
         const event = eventPool[Math.floor(Math.random() * eventPool.length)];
 
+        // TODO: 这里需要真正处理事件效果（加钱/扣钱），暂时只显示文案
         this.modalManager.showAuto('🎁', '随机事件！', event.description, 2000, () => {
             this.addLog(`🎁 随机事件: ${event.description}`);
+            if (callback) callback();
         });
     }
 

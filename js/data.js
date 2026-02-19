@@ -779,3 +779,121 @@ const FINAL_TIPS = [
   '🌟 富人买入资产，穷人买入负债。想想你的钱花在了哪里？',
   '🌟 延迟满足是成功者的共同特质。今天的忍耐，换来明天的自由。'
 ];
+
+// ============================================================
+// 随机事件池 (Monopoly Mode)
+// ============================================================
+window.EVENT_POOLS = {
+  opportunity: [
+    {
+      title: '意外之财',
+      description: '你在旧衣服口袋里发现了 ¥500！',
+      emoji: '🍀',
+      effect: { cash: 500, happiness: 1 },
+      rarity: 'common'
+    },
+    {
+      title: '中奖啦',
+      description: '超市抽奖中了二等奖，获得 ¥1,000 购物卡。',
+      emoji: '🎉',
+      effect: { cash: 1000, happiness: 2 },
+      rarity: 'uncommon'
+    },
+    {
+      title: '兼职收入',
+      description: '帮邻居照看宠物，获得了 ¥800 报酬。',
+      emoji: '🐶',
+      effect: { cash: 800, social: 1 },
+      rarity: 'common'
+    },
+    {
+      title: '投资回报',
+      description: '你的一个小额投资获得了回报 ¥2,000。',
+      emoji: '📈',
+      effect: { cash: 2000, wisdom: 1 },
+      rarity: 'rare'
+    },
+    {
+      title: '退税',
+      description: '因为政策调整，你获得了一笔 ¥1,500 的退税。',
+      emoji: '💰',
+      effect: { cash: 1500 },
+      rarity: 'uncommon'
+    }
+  ],
+  risk: [
+    {
+      title: '违章停车',
+      description: '因为违章停车，被罚款 ¥200。',
+      emoji: '👮',
+      effect: { cash: -200, happiness: -1 },
+      rarity: 'common'
+    },
+    {
+      title: '生病就医',
+      description: '突发感冒去医院，花费 ¥500。',
+      emoji: '🏥',
+      effect: { cash: -500, happiness: -1 },
+      rarity: 'common'
+    },
+    {
+      title: '手机摔碎',
+      description: '手机屏幕碎了，维修费用 ¥1,200。',
+      emoji: '📱',
+      effect: { cash: -1200, happiness: -2 },
+      rarity: 'uncommon'
+    },
+    {
+      title: '丢钱包',
+      description: '不小心丢了钱包，损失现金 ¥800。',
+      emoji: '💸',
+      effect: { cash: -800, happiness: -2 },
+      rarity: 'uncommon'
+    },
+    {
+      title: '请客吃饭',
+      description: '朋友聚会，如果你不买单就太尴尬了... 花费 ¥1,000。',
+      emoji: '🍻',
+      effect: { cash: -1000, social: 2 },
+      rarity: 'common'
+    }
+  ],
+  life: [
+    {
+      title: '读一本好书',
+      description: '静下心来读完一本书，智慧 +1。',
+      emoji: '📚',
+      effect: { wisdom: 1, happiness: 1 },
+      rarity: 'common'
+    },
+    {
+      title: '健身运动',
+      description: '去健身房挥洒汗水，心情舒畅，健康 +1。',
+      emoji: '💪',
+      effect: { ability: 1, happiness: 1 },
+      rarity: 'common'
+    },
+    {
+      title: '看电影',
+      description: '看了一场精彩的电影，心情大好。',
+      emoji: '🎬',
+      effect: { happiness: 2, cash: -100 },
+      rarity: 'common'
+    },
+    {
+      title: '做义工',
+      description: '参加社区义工活动，结识了新朋友。',
+      emoji: '🤝',
+      effect: { social: 2, happiness: 1 },
+      rarity: 'uncommon'
+    },
+    {
+      title: '冥想',
+      description: '通过冥想放松身心，焦虑减少。',
+      emoji: '🧘',
+      effect: { risk: -1, wisdom: 1 },
+      rarity: 'uncommon'
+    }
+  ]
+};
+

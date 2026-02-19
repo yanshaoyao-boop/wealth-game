@@ -234,8 +234,9 @@
     transform: scale(1.1);
 }
 
-.dice-btn.rolling .dice-icon {
+.control-btn.rolling .btn-icon {
     animation: diceRoll 0.1s linear infinite;
+    display: inline-block;
 }
 
 @keyframes diceRoll {
@@ -320,61 +321,77 @@
     margin-right: 8px;
 }
 
+/* 玩家状态面板 - 移动到侧边 */
+.players-status-panel {
+    position: fixed;
+    top: 80px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 800;
+    max-width: 180px;
+}
+
+.player-status-card {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--player-color);
+    border-radius: 8px;
+    padding: 10px;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.player-status-card.active {
+    transform: translateX(10px);
+    background: rgba(51, 65, 85, 0.9);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.player-status-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.player-status-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.player-status-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.player-status-stats {
+    font-size: 12px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px;
+    opacity: 0.8;
+}
+
+.player-stat-item span {
+    font-weight: bold;
+    color: #fbbf24;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .mode-cards {
         grid-template-columns: 1fr;
-    }
-
-    .monopoly-screen {
-        padding: 12px;
-    }
-
-    .monopoly-stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .monopoly-controls {
-        grid-template-columns: 1fr;
-    }
-
-    .save-controls {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .save-btn {
-        padding: 8px 12px;
-        font-size: 0.8rem;
-    }
-
-    .dice-btn {
-        padding: 16px;
-    }
-
-    .game-log {
-        max-height: 150px;
-    }
-
-    .monopoly-attrs-container {
-        gap: 10px;
-        font-size: 0.8rem;
-    }
-
-    .achievement-popup {
-        min-width: auto;
-        max-width: 260px;
-        right: 10px;
-    }
-
-    .achievement-icon {
-        font-size: 2rem;
-    }
-
-    .achievement-name {
-        font-size: 1rem;
     }
 }
 
@@ -770,22 +787,26 @@
  * 新布局系统 - 固定顶部/底部栏 + 居中棋盘
  * ============================================================ */
 
-/* 大富翁屏幕布局 - 暂时禁用，需要重新实现 */
-/* .monopoly-screen {
+/* 大富翁屏幕布局 */
+.monopoly-screen {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    display: flex;
+    display: none;
+    /* 默认隐藏 */
     flex-direction: column;
     background: linear-gradient(135deg, #0f172a, #1e293b);
     overflow: hidden;
+    z-index: 500;
 }
 
 .monopoly-screen.active {
     display: flex;
-} */
+}
+
+/* 底部控制栏已移除 */
 
 /* 顶部状态栏 */
 .monopoly-top-bar {
@@ -865,114 +886,172 @@
     color: #94a3b8;
 }
 
-/* 棋盘容器 */
+/* 棋盘容器（居中，全屏适配） */
 .monopoly-board-container {
-    position: fixed;
-    top: 60px;
-    bottom: 80px;
-    left: 0;
-    right: 0;
+    flex: 1;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    position: relative;
     padding: 10px;
+    height: calc(100vh - 80px);
+    /* 减去顶部栏高度 */
+    overflow: hidden;
 }
 
 .monopoly-board-container .game-board {
-    max-width: 95%;
-    max-height: 95%;
-    width: auto;
-    height: auto;
+    /* 极致放大：宽度取视口宽度的95%或视口高度减去顶栏的90% */
+    width: min(95vw, 85vh);
+    height: min(95vw, 85vh);
     aspect-ratio: 1;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 6px;
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+    position: relative;
 }
 
-/* 底部控制栏 */
-.monopoly-bottom-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 80px;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(10px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    padding: 0 20px;
-    z-index: 1000;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
-}
-
-.control-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+/* 浮动骰子按钮 - 位于棋盘中央 */
+.floating-dice-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    border: 6px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.6), inset 0 0 20px rgba(0, 0, 0, 0.2);
     color: white;
     cursor: pointer;
-    transition: all 0.3s ease;
-    min-width: 60px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulseDice 2s infinite;
 }
 
-.control-btn.primary {
-    background: linear-gradient(135deg, #f59e0b, #ef4444);
-    border-color: #f59e0b;
-    transform: scale(1.1);
-    padding: 12px 24px;
+.floating-dice-btn:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 50px rgba(245, 158, 11, 0.8);
 }
 
-.control-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+.floating-dice-btn:active {
+    transform: translate(-50%, -50%) scale(0.95);
 }
 
-.control-btn.primary:hover {
-    transform: scale(1.15) translateY(-3px);
+.floating-dice-btn.hidden {
+    display: none !important;
+    animation: none;
 }
 
-.btn-icon {
-    font-size: 22px;
+.dice-icon-large {
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-.btn-text {
-    font-size: 11px;
-    font-weight: 600;
+.dice-text {
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-/* 游戏日志面板 */
+@keyframes pulseDice {
+    0% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 25px rgba(245, 158, 11, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    }
+}
+
+/* 棋盘格子美化 */
+.tile {
+    position: relative;
+    background: #334155;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.tile::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 8px;
+    border: 3px solid var(--tile-color);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.tile-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    z-index: 2;
+}
+
+.tile-name {
+    font-size: 10px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.9);
+    z-index: 2;
+    line-height: 1.2;
+}
+
+/* 游戏日志面板 - 调整位置 */
 .game-log-panel {
     position: fixed;
-    bottom: 80px;
+    top: 80px;
     right: 20px;
-    width: 300px;
-    max-height: 300px;
-    background: rgba(15, 23, 42, 0.95);
-    backdrop-filter: blur(10px);
+    width: 260px;
+    max-height: 200px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(5px);
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    z-index: 999;
-    display: none;
+    z-index: 100;
+    display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    /* 让鼠标穿透，不遮挡操作 */
 }
 
-.game-log-panel.active {
-    display: flex;
+.game-log-panel .log-content {
+    /* 允许滚动 */
+    pointer-events: auto;
 }
 
 .log-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: none;
+    /* 隐藏日志标题栏，简化界面 */
 }
 
 .log-title {
